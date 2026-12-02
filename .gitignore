@@ -1,0 +1,10 @@
+/node_modules
+venv/
+uploads/
+*.exe
+*.log
+*.spec
+untitled*.py
+setup.sh
+setup_tkinter.bat
+setup_tkinter.sh
