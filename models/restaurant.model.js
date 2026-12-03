@@ -6,7 +6,7 @@ const restaurantSchema = new mongoose.Schema({
         required: true,
     },
     cuisine: {
-        type: String,
+        type: [String],
         enum: ['Italian', 'Mexican', 'Chinese', 'Indian', 'American', 'French', 'Japanese', 'Mediterranean', 'Thai', 'Vegetarian', 'Vegan', 'Other'],
     },
     location: {
@@ -34,6 +34,9 @@ const restaurantSchema = new mongoose.Schema({
     },
     photosUrl: {
         type: [String],
+    },
+    openingYear : {
+        type: Number,
     },
 }, { timestamps: true });
 

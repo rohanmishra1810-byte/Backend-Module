@@ -9,5 +9,5 @@ const creditCardSchema = new mongoose.Schema({
 
 })
 
-const creditCard = mogoose.require('creditCard', creditCardSchema)
+const creditCard = mongoose.model('creditCard', creditCardSchema)
 module.exports = creditCard

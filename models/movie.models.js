@@ -43,9 +43,7 @@ const movieSchema = new mongoose.Schema({
     trailerUrl: {
         type: String,
     },
-        timestamps: true,
-    },
-);
+   },   { timestamps: true });
 
 const Movie = mongoose.model('Movie', movieSchema);
 module.exports = Movie;
