@@ -21,10 +21,10 @@ const movieSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    country: [{
+    country: {
         type: String,
         default: 'India',
-    }],
+    },
     rating: {
         type: Number,
         min: 0,
