@@ -20,7 +20,6 @@ async function seedData() {
                 portfolioUrl: profile.portfolioUrl,
             });
             await newProfile.save();
-            newProfile.save();
         }
     } catch (error) {
         console.log("Error seeding the data", error);
