@@ -33,6 +33,9 @@ async function seedData() {
 
 initializeDatabase().then(() => {
     seedData();
+    readmovieByTitle("Dilwale Dulhania Le Jayenge")
+    readAllMovies()
+    readMovieByDirector("Kabir Khan")
 });
 
 const newMovie = {
@@ -54,9 +57,47 @@ async function createMovie(newMovie){
     try{
         const movie = new Movie((newMovie))
         const saveMovie = await movie.save()
-        console.log("New Movie data:", saveMovie)
+        // console.log("New Movie data:", saveMovie)
     } catch (error) {
         throw error
     }
 }
-createMovie(newMovie)
+// createMovie(newMovie)
+
+
+//find a movie with a perticular title
+
+async function readmovieByTitle(movieTitle){
+ try{
+    const movie = await Movie.findOne({title: movieTitle})
+    // console.log(movie)
+ } catch(error){
+    throw error
+ }
+
+}
+
+
+// to get all the movies in the database
+
+async function readAllMovies(){
+    try{
+        const allMovies = await Movie.find()
+        // console.log(allMovies)
+    }
+    catch (error){
+        console.log(error)
+    }
+}
+
+// get movie by director name
+
+async function readMovieByDirector(directorName){
+    try{
+        const movieByDirector = await Movie.find({director: directorName})
+        console.log(movieByDirector)
+    } catch(error){
+        console.log(error)
+    }
+}
+
