@@ -38,40 +38,150 @@ async function seedData() {
 
 
 
-
-const newHotel = {
-  name: "New Hotel",
+//new hotel data
+const newHotel1 = {
+  name: "Lake View",
   category: "Mid-Range",
-  location: "123 Main Street, Frazer Town",
-  rating: 4.0,
+  location: "124 Main Street, Anytown",
+  rating: 3.2,
   reviews: [],
-  website: "https://hotel-example.com",
-  phoneNumber: "+1234567890",
+  website: "https://lake-view-example.com",
+  phoneNumber: "+1234555890",
   checkInTime: "2:00 PM",
   checkOutTime: "12:00 PM",
-  amenities: ["Laundry", "Room Service"],
+  amenities: ["Laundry", "Boating"],
   priceRange: "$$$ (31-60)",
   reservationsNeeded: true,
-  isParkingAvailable: true,
+  isParkingAvailable: false,
   isWifiAvailable: true,
   isPoolAvailable: false,
   isSpaAvailable: false,
+  isRestaurantAvailable: false,
+  photos: ["https://example.com/hotel1-photo1.jpg", "https://example.com/hotel1-photo2.jpg"],
+};
+//new hotel data
+const newHotel2 = {
+  name: "Sunset Resort",
+  category: "Resort",
+  location: "12 Main Road, Anytown",
+  rating: 4.0,
+  reviews: [],
+  website: "https://sunset-example.com",
+  phoneNumber: "+1299655890",
+  checkInTime: "2:00 PM",
+  checkOutTime: "11:00 AM",
+  amenities: ["Room Service", "Horse riding", "Boating", "Kids Play Area", "Bar"],
+  priceRange: "$$$$ (61+)",
+  reservationsNeeded: true,
+  isParkingAvailable: true,
+  isWifiAvailable: true,
+  isPoolAvailable: true,
+  isSpaAvailable: true,
   isRestaurantAvailable: true,
-  photos: ["https://example.com/hotel-photo1.jpg", "https://example.com/hotel-photo2.jpg"],
+  photos: ["https://example.com/hotel2-photo1.jpg", "https://example.com/hotel2-photo2.jpg"],
 };
 
 async function createHotel(newHotel){
     try{
         const hotel = new Hotel((newHotel))
         const saveHotel = await hotel.save()
-        console.log("New Hotel data:", saveHotel)
+        // console.log("New Hotel data:", saveHotel)
     } catch (error) {
         throw error
     }
 }
 
+//read all hotels from the database
+
+async function readAllHotels(){
+    try{
+        const allHotels = await Hotel.find()
+        // console.log(allHotels)
+    }catch(error){
+        console.log(error)
+    }
+}
+
+// Read a hotel by its name
+async function readHotelByName(hotelName) {
+    try {
+        const hotel = await Hotel.findOne({ name: hotelName });
+        // console.log(hotel);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Read all hotels which offer parking space
+async function readHotelsWithParking() {
+    try {
+        const hotels = await Hotel.find({ isParkingAvailable: true });
+        // console.log(hotels);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Read all hotels which have a restaurant available
+async function readHotelsWithRestaurant() {
+    try {
+        const hotels = await Hotel.find({ isRestaurantAvailable: true });
+        // console.log(hotels);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Read all hotels by category
+async function readHotelsByCategory(hotelCategory) {
+    try {
+        const hotels = await Hotel.find({ category: hotelCategory });
+        // console.log(hotels);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Read all hotels by price range
+async function readHotelsByPriceRange(hotelPriceRange) {
+    try {
+        const hotels = await Hotel.find({ priceRange: hotelPriceRange });
+        // console.log(hotels);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Read all hotels with a 4.0 rating
+async function readHotelsByRating(hotelRating) {
+    try {
+        const hotels = await Hotel.find({ rating: hotelRating });
+        // console.log(hotels);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Read a hotel by phone number
+async function readHotelByPhoneNumber(hotelPhoneNumber) {
+    try {
+        const hotel = await Hotel.findOne({ phoneNumber: hotelPhoneNumber });
+        console.log(hotel);
+    } catch (error) {
+        console.log(error);
+    }
+}
 
 initializeDatabase().then(() => {
-    seedData();
-    createHotel(newHotel)
+    // seedData();
+    // createHotel(newHotel1);
+    // createHotel(newHotel2);
+    // readAllHotels()
+    // readHotelByName("Lake View");
+    // readHotelsWithParking();
+    // readHotelsWithRestaurant();
+    // readHotelsByCategory("Mid-Range");
+    // readHotelsByPriceRange("$$$$ (61+)");
+    // readHotelsByRating(4.0);
+    readHotelByPhoneNumber("+1299655890");
 });
