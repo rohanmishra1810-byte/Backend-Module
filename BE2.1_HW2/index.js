@@ -172,6 +172,40 @@ async function readHotelByPhoneNumber(hotelPhoneNumber) {
     }
 }
 
+//function that accepts a hotel ID and an object with updated data
+
+async function updateHotel(hotelId, dataToUpdate){
+    try{
+        const updatedData = await Hotel.findByIdAndUpdate(hotelId, dataToUpdate, {new: true})
+        console.log(updatedData)
+    } catch(error){
+        console.log(error)
+    }
+}
+
+
+//function that accepts a hotel name and an object with updated data
+
+async function updateHotelByName(hotelName, dataToUpdate){
+    try{
+        const updatedData =  await Hotel.findOneAndUpdate({name: hotelName}, dataToUpdate, {new: true})
+        console.log(updatedData)
+    } catch(error){
+        console.log(error)
+    }
+}
+
+// function that accepts a hotel's phone number and an object with updated data
+
+async function updateHotelByPhone(hotelPhone, dataToUpdate){
+    try{
+        const updatedData = await Hotel.findOneAndUpdate({phoneNumber: hotelPhone}, dataToUpdate, {new: true})
+        console.log(updatedData)
+    } catch(error) {
+        console.log(error)
+    }
+}
+
 initializeDatabase().then(() => {
     // seedData();
     // createHotel(newHotel1);
@@ -183,5 +217,8 @@ initializeDatabase().then(() => {
     // readHotelsByCategory("Mid-Range");
     // readHotelsByPriceRange("$$$$ (61+)");
     // readHotelsByRating(4.0);
-    readHotelByPhoneNumber("+1299655890");
+    // readHotelByPhoneNumber("+1299655890");
+    // updateHotel("6b2c0d7bee540ee82f3247d9", {checkOutTime: "11:00 AM"})
+    // updateHotelByName("Sunset Resort", {rating: 4.2})
+    updateHotelByPhone("+1299655890", {phoneNumber: "+1997687392"})
 });
