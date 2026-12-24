@@ -2,7 +2,14 @@ BE1_Assignment:
 
 Project Overview: This project creates a Mongoose schema for Cars and seeds sample car data into a MongoDB database.
 
-Features Implemented: I built a Car schema with all the required fields, allowed values for fuel type, transmission and condition, a default of true for inMarket, and timestamps: true to track when each car is created and updated. I then seeded three cars (Toyota Corolla, Honda Civic and Tesla Model S) from a JSON file into the database.
+Features Implemented:
+
+Created a Car schema with all the required fields.
+Set allowed values (enum) for fuel type, transmission and condition.
+Made description and photos optional fields.
+Set the inMarket field to default to true.
+Added timestamps to track when each car is created and updated.
+Seeded 3 cars (Toyota Corolla, Honda Civic, Tesla Model S) into the database.
 
 GitHub Repository Link https://github.com/rohanmishra1810-byte/Backend-Module/tree/main/BE1_Assignment
 
