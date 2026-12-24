@@ -75,7 +75,7 @@ async function createRestaurant(newRestaurant){
         throw error
     }
 }
-// to get all the movies in the database
+// to get all the restaurant in the database
 async function readAllRestaurants(){
     try{
         const allRestaurants = await Restaurant.find()

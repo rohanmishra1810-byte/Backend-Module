@@ -31,12 +31,7 @@ async function seedData() {
     }
 }
 
-initializeDatabase().then(() => {
-    seedData();
-    readmovieByTitle("Dilwale Dulhania Le Jayenge")
-    readAllMovies()
-    readMovieByDirector("Kabir Khan")
-});
+
 
 const newMovie = {
     title: "New Movie",
@@ -95,9 +90,42 @@ async function readAllMovies(){
 async function readMovieByDirector(directorName){
     try{
         const movieByDirector = await Movie.find({director: directorName})
-        console.log(movieByDirector)
+        // console.log(movieByDirector)
     } catch(error){
         console.log(error)
     }
 }
 
+
+
+// find a movie by ID and update it's rating
+
+async function updateMovie(movieID, dataToUpdate){
+    try{
+        const updatedMovie = await Movie.findByIdAndUpdate(movieID, dataToUpdate, {new: true})
+        // console.log(updatedMovie)
+    }catch(error){
+        console.log("Error in updating Movie rating", error)
+    }
+}
+
+//find one data and update it's value
+
+async function updateMovieDetail(movieTitle, dataToUpdate){
+    try{
+        const updateMovie = await Movie.findOneAndUpdate({title: movieTitle}, dataToUpdate, {new: true})
+        console.log(updateMovie)
+    }catch(error){
+        console.log("Error in changing data:", error)
+    }
+}
+
+
+initializeDatabase().then(() => {
+    // seedData();
+    // readmovieByTitle("Dilwale Dulhania Le Jayenge")
+    // readAllMovies()
+    // readMovieByDirector("Kabir Khan")
+    // updateMovie("6b2d556cc0092295de2a0d45", {releaseYear: 2002})
+    updateMovieDetail("Kabhi Khushi Kabhie Gham", {releaseYear: 2001})
+});
