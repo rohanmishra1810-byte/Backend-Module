@@ -206,6 +206,28 @@ async function updateHotelByPhone(hotelPhone, dataToUpdate){
     }
 }
 
+//function deleteHotelById that accepts a hotel ID and deletes the hotel data from the db
+
+async function deleteHotelById(hotelId){
+    try{
+        const deletedData = await Hotel.findByIdAndDelete(hotelId)
+        console.log(deletedData)
+    }catch(error){
+        console.log("Error in finding the id and deleting", error)
+    }
+}
+
+//function deleteHotelByPhoneNumber that accepts a hotel's phone number and deletes the hotel data from the db
+
+async function deleteHotelByPhoneNumber(hotelPhone){
+    try{
+        const deletedData = await Hotel.findOneAndDelete({phoneNumber: hotelPhone})
+        console.log(deletedData)
+    }catch(error){
+        console.log("Error in finding the id and deleting", error)
+    }
+}
+
 initializeDatabase().then(() => {
     // seedData();
     // createHotel(newHotel1);
@@ -220,5 +242,7 @@ initializeDatabase().then(() => {
     // readHotelByPhoneNumber("+1299655890");
     // updateHotel("6b2c0d7bee540ee82f3247d9", {checkOutTime: "11:00 AM"})
     // updateHotelByName("Sunset Resort", {rating: 4.2})
-    updateHotelByPhone("+1299655890", {phoneNumber: "+1997687392"})
+    // updateHotelByPhone("+1299655890", {phoneNumber: "+1997687392"})
+    // deleteHotelById("6b219750ed0f125442020698")
+    deleteHotelByPhoneNumber("+1234555890")
 });
