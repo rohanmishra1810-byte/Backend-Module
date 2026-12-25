@@ -1,1 +1,19 @@
+Project Overview: This project builds on the Car schema from BE1_Assignment and adds functions to create, read, update and delete car records in MongoDB using Mongoose.
 
+Features Implemented:
+
+Created a function to add new car data and used it to add a Ford Mustang and a Honda Civic to the database.
+Created a function to read all cars and print them in the console.
+Created a function to read a car by brand (Ford) and print its details.
+Created a function to read a car by color (Black) and print its details.
+Created a function to update the price of the Corolla to 2300000 and print the updated car.
+Created a function to update the condition of the Model S to Used and print the updated car.
+Created a function to delete the Tesla car by its ID and print the deleted car data.
+Created a function to delete the car with body style Coupe and print the deleted car data.
+GitHub Repository Link: https://github.com/rohanmishra1810-byte/Backend-Module/blob/main/BE1_Assignment/index.js
+
+Video Explanation: https://drive.google.com/file/d/1YULSHinSZfXl8ZQBwAUUctLFowWxrwDX/view?usp=sharing
+
+Tech Stack Used: Node.js, MongoDB, Mongoose and dotenv.
+
+What You Learned: I learned how to do CRUD operations with Mongoose. I used save() to add data, find() and findOne() to read it, and findOneAndUpdate() with { new: true } to update a record and get the updated version back. I used findByIdAndDelete() and findOneAndDelete() to delete records. I also learned how to use async/await with try/catch to handle errors in each function.
