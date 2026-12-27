@@ -135,9 +135,65 @@ async function byPhoneNumber(restaurantPhone){
 async function byCusine(cuisineName){
     try{
         const byCuisineName = await Restaurant.find({cuisine: cuisineName})
-        console.log(byCuisineName)
+        // console.log(byCuisineName)
     }catch(error){
         console.log(error)
+    }
+}
+
+//function that accepts a restaurant ID and an object with updated data
+
+async function updateRestaurant(restaurantId, dataToUpdate){
+    try{
+        const updatedRestaurant = await Restaurant.findByIdAndUpdate(restaurantId, dataToUpdate, {new: true})
+        console.log(updatedRestaurant)
+    }catch(error){
+        console.log(error)
+    }
+}
+
+
+//function that accepts a restaurant name and an object with updated data
+
+async function updateRestaurantDetail(restaurantName, dataToUpdate){
+    try{
+        const updatedRestaurant = await Restaurant.findOneAndUpdate({name: restaurantName}, dataToUpdate, {new: true})
+        console.log(updatedRestaurant)
+    }catch(error){
+        console.log(error)
+    }
+}
+
+//function that accepts a restaurant's phone number and an object with updated data
+
+async function updateRestaurantDetail1(restaurantPhone, dataToUpdate){
+    try{
+        const updatedData = await Restaurant.findOneAndUpdate({phoneNumber: restaurantPhone}, dataToUpdate, {new: true})
+        console.log(updatedData)
+    }catch(error){
+        console.log(error)
+    }
+}
+
+//function deleteRestaurantById that accepts a restaurant ID and deletes the restaurant data from the db
+
+async function deleteRestaurantById(restaurantId){
+    try{
+        const deletedRestaurant = await Restaurant.findByIdAndDelete(restaurantId)
+        console.log(deletedRestaurant)
+    }catch(error){
+        conosle.log("Error in finding the id and deleting", error)
+    }
+}
+
+//function deleteRestaurantByName that accepts a restaurant name and deletes the restaurant data from the db
+
+async function deleteRestaurantByName(restaurantName){
+    try{
+        const deletedRestaurant = await Restaurant.findOneAndDelete({name: restaurantName})
+        console.log(deletedRestaurant)
+    }catch(error){
+        conosle.log("Error in finding the Name and deleting", error)
     }
 }
 
@@ -150,6 +206,11 @@ initializeDatabase().then(() => {
     // reservationRestraunts()
     // offersDelivery()
     // byPhoneNumber("+1288997392")
-    byCusine("Italian")
+    // byCusine("Italian")
+    // updateRestaurant("6b2c056678c93e1b70d2b732", {rating: 4.1})
+    // updateRestaurantDetail("Somi", {name: "Som Sarovar"})
+    // updateRestaurantDetail1("+1288997392", {isDeliveryAvailable: true})
+    // deleteRestaurantById("6b2c056678c93e1b70d2b731")
+    deleteRestaurantByName("Som Sarovar")
 });
 

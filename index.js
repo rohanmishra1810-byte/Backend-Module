@@ -114,18 +114,39 @@ async function updateMovie(movieID, dataToUpdate){
 async function updateMovieDetail(movieTitle, dataToUpdate){
     try{
         const updateMovie = await Movie.findOneAndUpdate({title: movieTitle}, dataToUpdate, {new: true})
-        console.log(updateMovie)
+        // console.log(updateMovie)
     }catch(error){
         console.log("Error in changing data:", error)
     }
 }
+// find a movie by id and delete it from database
+
+async function deleteMovie(movieId){
+    try{
+        const deletedMovie = await Movie.findByIdAndDelete(movieId)
+    }catch(error){
+        console.log("Error in deleting movie", error)
+    }
+}
 
 
+//delete by title
+
+async function deleteMovieFromDb(movieTitle){
+    try{
+        const deletedMovie = await Movie.findOneAndDelete({title: movieTitle})
+        console.log(deletedMovie)
+    }catch(error){
+        console.log("Error in deleting movie by title", error)
+    }
+}
 initializeDatabase().then(() => {
     // seedData();
     // readmovieByTitle("Dilwale Dulhania Le Jayenge")
     // readAllMovies()
     // readMovieByDirector("Kabir Khan")
     // updateMovie("6b2d556cc0092295de2a0d45", {releaseYear: 2002})
-    updateMovieDetail("Kabhi Khushi Kabhie Gham", {releaseYear: 2001})
+    // updateMovieDetail("Kabhi Khushi Kabhie Gham", {releaseYear: 2001})
+    // deleteMovie("6b2bcd21e34a6af5e8a4d783")
+    deleteMovieFromDb("3 Idiots")
 });
