@@ -4,13 +4,13 @@ Project Overview: This project creates a Mongoose schema for Cars and seeds samp
 
 Features Implemented:
 
-Created a Car schema with all the required fields.
-Set allowed values (enum) for fuel type, transmission, and condition.
-Made description and photos optional fields.
-Set the inMarket field to default to true.
-Added timestamps to track when each car is created and updated.
-Seeded 3 cars (Toyota Corolla, Honda Civic, Tesla Model S) into the database.
-GitHub Repository Link: https://github.com/rohanmishra1810-byte/Backend-Module/tree/main/BE1_Assignment
+- Created a Car schema with all the required fields.
+- Set allowed values (enum) for fuel type, transmission, and condition.
+- Made description and photos optional fields.
+- Set the inMarket field to default to true.
+- Added timestamps to track when each car is created and updated.
+- Seeded 3 cars (Toyota Corolla, Honda Civic, Tesla Model S) into the database.
+
 
 Video Explanation: https://drive.google.com/file/d/11XeAXBENeYsApdSeWmfxhqLLLOGxtTl6/view?usp=sharing
 
