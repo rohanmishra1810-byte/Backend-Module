@@ -182,7 +182,7 @@ async function deleteRestaurantById(restaurantId){
         const deletedRestaurant = await Restaurant.findByIdAndDelete(restaurantId)
         console.log(deletedRestaurant)
     }catch(error){
-        conosle.log("Error in finding the id and deleting", error)
+        console.log("Error in finding the id and deleting", error)
     }
 }
 
